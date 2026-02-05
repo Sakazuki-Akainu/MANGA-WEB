@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Manga Reader Design System
+   - Paper & ink aesthetic
+   - Sakura pink accent
+   - Comic-style typography
+*/
+
+@layer base {
+  :root {
+    /* Paper colors - warm off-white for reading comfort */
+    --background: 40 33% 97%;
+    --foreground: 0 0% 8%;
+
+    /* Card surfaces - slightly warmer */
+    --card: 40 40% 98%;
+    --card-foreground: 0 0% 8%;
+
+    --popover: 40 40% 98%;
+    --popover-foreground: 0 0% 8%;
+
+    /* Primary - Deep ink black */
+    --primary: 0 0% 8%;
+    --primary-foreground: 40 33% 97%;
+
+    /* Secondary - Light gray ink wash */
+    --secondary: 40 10% 90%;
+    --secondary-foreground: 0 0% 15%;
+
+    /* Muted - Subtle gray */
+    --muted: 40 10% 92%;
+    --muted-foreground: 0 0% 40%;
+
+    /* Accent - Sakura pink */
+    --accent: 350 80% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Sakura - for buttons and highlights */
+    --sakura: 350 80% 75%;
+    --sakura-dark: 350 70% 55%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 20% 85%;
+    --input: 40 20% 85%;
+    --ring: 350 80% 65%;
+
+    --radius: 0.25rem;
+
+    /* Sidebar - darker paper */
+    --sidebar-background: 40 20% 94%;
+    --sidebar-foreground: 0 0% 15%;
+    --sidebar-primary: 0 0% 8%;
+    --sidebar-primary-foreground: 40 33% 97%;
+    --sidebar-accent: 350 80% 65%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 40 20% 85%;
+    --sidebar-ring: 350 80% 65%;
+  }
+
+  .dark {
+    /* Deep charcoal background - not pure black */
+    --background: 220 15% 13%;
+    --foreground: 40 15% 90%;
+
+    /* Card surfaces - slightly lighter than bg */
+    --card: 220 12% 17%;
+    --card-foreground: 40 15% 90%;
+
+    --popover: 220 12% 17%;
+    --popover-foreground: 40 15% 90%;
+
+    --primary: 40 15% 90%;
+    --primary-foreground: 220 15% 13%;
+
+    --secondary: 220 10% 22%;
+    --secondary-foreground: 40 15% 90%;
+
+    --muted: 220 10% 25%;
+    --muted-foreground: 40 10% 60%;
+
+    --accent: 350 80% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Sakura pink - slightly brighter for dark mode */
+    --sakura: 350 75% 68%;
+    --sakura-dark: 350 70% 55%;
+
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 40 15% 90%;
+
+    --border: 220 10% 25%;
+    --input: 220 10% 25%;
+    --ring: 350 80% 65%;
+
+    --sidebar-background: 220 15% 10%;
+    --sidebar-foreground: 40 15% 90%;
+    --sidebar-primary: 40 15% 90%;
+    --sidebar-primary-foreground: 220 15% 13%;
+    --sidebar-accent: 350 80% 65%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 10% 25%;
+    --sidebar-ring: 350 80% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .manga-card {
+    @apply relative overflow-hidden rounded-lg bg-card transition-all duration-200;
+  }
+
+  .manga-card:hover {
+    @apply shadow-lg;
+    transform: translateY(-4px);
+  }
+
+  .btn-manga {
+    @apply inline-flex items-center justify-center font-display text-base uppercase tracking-wide px-5 py-2 rounded-md bg-sakura text-foreground transition-colors duration-150;
+  }
+
+  .btn-manga:hover {
+    @apply bg-sakura-dark;
+  }
+
+  .page-container {
+    @apply min-h-screen bg-background;
+  }
+
+  .reader-page {
+    @apply w-full max-w-3xl mx-auto;
+  }
+}
